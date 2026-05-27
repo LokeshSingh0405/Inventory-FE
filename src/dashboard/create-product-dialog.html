@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>Add a Product</h2>
+<div mat-dialog-content>
+  <form [formGroup]="productForm" class="create-product-form">
+    <mat-form-field appearance="fill">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error *ngIf="productForm.get('name')?.hasError('required')">
+        Name is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>SKU</mat-label>
+      <input matInput formControlName="sku" />
+      <mat-error *ngIf="productForm.get('sku')?.hasError('required')">
+        SKU is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Category</mat-label>
+      <input matInput formControlName="category" />
+      <mat-error *ngIf="productForm.get('category')?.hasError('required')">
+        Category is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Price</mat-label>
+      <input matInput type="number" formControlName="price" />
+      <mat-error *ngIf="productForm.get('price')?.hasError('required')">
+        Price is required
+      </mat-error>
+      <mat-error *ngIf="productForm.get('price')?.hasError('min')">
+        Price must be greater than 0
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Stock Quantity</mat-label>
+      <input matInput type="number" formControlName="stock_quantity" />
+      <mat-error *ngIf="productForm.get('stock_quantity')?.hasError('required')">
+        Stock quantity is required
+      </mat-error>
+      <mat-error *ngIf="productForm.get('stock_quantity')?.hasError('min')">
+        Stock quantity cannot be negative
+      </mat-error>
+    </mat-form-field>
+
+    <div *ngIf="submitError" class="submit-error">
+      {{ submitError }}
+    </div>
+  </form>
+</div>
+<div mat-dialog-actions>
+  <button mat-button type="button" (click)="close()" [disabled]="submitting">Cancel</button>
+  <button mat-flat-button color="primary" type="button" (click)="submit()" [disabled]="submitting">
+    {{ submitting ? 'Saving...' : 'Save' }}
+  </button>
+</div>

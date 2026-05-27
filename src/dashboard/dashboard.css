@@ -1,0 +1,20 @@
+table {
+  width: 100%;
+}
+.dashboard-actions {
+  margin: 16px 0;
+}
+.error-state,
+.empty-state,
+.loading-state {
+  padding: 16px;
+}
+.low-stock {
+  background-color: #f42828;
+}
+.medium-stock {
+  background-color: #fff0b3;
+}
+.high-stock {
+  background-color: #0deb0d;
+}

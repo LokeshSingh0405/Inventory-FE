@@ -1,0 +1,10 @@
+.create-product-form {
+  display: grid;
+  gap: 16px;
+  min-width: 320px;
+}
+
+.submit-error {
+  color: #d32f2f;
+  margin-top: 12px;
+}
