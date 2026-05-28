@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ProductService, Product } from '../services/product.service';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
@@ -25,6 +25,7 @@ export class Dashboard implements OnInit {
   products: Product[] = [];
   displayedColumns = ['id', 'name', 'sku', 'category', 'price', 'stock_quantity', 'created_at'];
   error = false;
+   dataSource = new MatTableDataSource<Product>([]);
 
   constructor(private productService: ProductService, private dialog: MatDialog) {}
 
@@ -38,7 +39,7 @@ export class Dashboard implements OnInit {
     this.productService.listAllProducts().subscribe({
   next: (res) => {
     console.log('Products response:', res);
-    this.products = res.products;
+    this.dataSource.data = [...(res.products || [])];
   },
   error: (err) => {
     console.error('Failed to load products', err);
